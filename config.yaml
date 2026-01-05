@@ -1,0 +1,55 @@
+# Crypto Quant Trading Tool Configuration
+
+# Exchange Settings
+exchange:
+  name: binance
+  market_type: spot  # spot, futures
+  symbol: BTC/USDT
+  timeframe: 5m  # 1m, 5m, 15m, 1h, 4h, 1d
+
+# Strategy Parameters (Mean Reversion)
+strategy:
+  name: mean_reversion
+  ma_window: 20  # Moving average window
+  deviation_threshold: 0.005  # 0.5% deviation from MA to enter (more realistic default)
+  hold_bars: 10  # Maximum bars to hold position
+  sl_pct: 0.02  # Stop loss percentage (2%)
+  tp_pct: 0.03  # Take profit percentage (3%)
+  vol_window: 10  # Volume moving average window
+  volume_multiplier: 0.8  # Volume threshold: volume >= vol_ma * multiplier (0.8 = 80% of average)
+
+# Risk Management
+risk:
+  risk_per_trade: 0.02  # Risk 2% of equity per trade
+  max_position_size: 1.0  # Maximum position size as fraction of equity (1.0 = 100%)
+  max_open_positions: 1  # Maximum concurrent open positions
+
+# Trading Simulation
+simulation:
+  trading_fee_pct: 0.001  # 0.1% trading fee (typical for spot)
+  slippage_pct: 0.0005  # 0.05% slippage
+
+# Data Settings
+data:
+  db_path: data/market.sqlite
+  cache_enabled: true
+  fetch_limit: 1000  # Max candles to fetch per request
+
+# Backtesting
+backtest:
+  initial_equity: 10000.0  # Starting equity in USDT
+  start_date: null  # null = use all available data
+  end_date: null  # null = use all available data
+
+# Paper Trading Bot
+bot:
+  update_interval_seconds: 300  # 5 minutes
+  initial_equity: 10000.0  # Starting equity in USDT
+
+# Logging
+logging:
+  level: INFO  # DEBUG, INFO, WARNING, ERROR
+  console: true
+  file: true
+  file_path: logs/bot.log
+
